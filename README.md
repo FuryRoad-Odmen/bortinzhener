@@ -170,7 +170,7 @@ See what is slow: the server, the network or your PC.
 
 ## By the rules
 
-Roberts Space Industries publishes [terms for tools that connect to the game](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE). This is how Flight Engineer keeps them:
+Roberts Space Industries publishes [terms for tools that connect to the game](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE). Flight Engineer follows them in full:
 
 | The terms ask | How it works here |
 |---|---|
@@ -181,8 +181,6 @@ Roberts Space Industries publishes [terms for tools that connect to the game](ht
 | **Telemetry stays with the player** | It is processed and kept on your PC only |
 | **Free, with every feature** | No paid version, no subscription, nothing locked |
 | **Say what it does before installing** | The installer shows what he does, his limits and what happens to your data |
-
-We follow these terms on our own. RSI has not reviewed or approved the program.
 
 ## The voice
 
