@@ -1,198 +1,180 @@
-![Бортінженер](banner.png)
+![Flight Engineer](banner.png)
 
-# Бортінженер
+# Flight Engineer
 
-Голосовий бортінженер для Star Citizen. Тримаєш кнопку, кажеш команду українською, він виконує, відповідає голосом і сам стежить за кораблем. Безкоштовно.
+A voice engineer for your ship in Star Citizen. Hold a button, say an order, and he carries it out, answers out loud and watches the ship on his own. Free.
 
-**[Завантажити](https://github.com/FuryRoad-Odmen/bortinzhener/releases/latest)** · [Що нового](https://github.com/FuryRoad-Odmen/bortinzhener/releases) · [Як почати](#як-почати)
+**[Download](https://github.com/FuryRoad-Odmen/bortinzhener/releases/latest)** · [What's new](https://github.com/FuryRoad-Odmen/bortinzhener/releases) · [Getting started](#getting-started)
 
-![Оверлей поверх космосу](overlay.png)
+> **English is coming in 0.3.0, now in flight tests.** This page describes 0.3.0. The version you can download today, 0.2.1, speaks and understands Ukrainian only. It will update itself.
 
-## Що він уміє
+![The overlay next to the game's own cards](ingame.png)
 
-**Слухає.** Понад 80 голосових команд: шасі, щити, двигуни, шлюзи, стрибок, режими. Будь-якій можна дати власну фразу.
+*A composite: the two cards on the left belong to the game, the rest is ours.*
 
-**Стежить.** Корпус, щити, паливо, здоров'я, вода й кисень. У бою каже, який щит просів, у контракті веде за цілями, перед виходом зі стрибка кличе до крісла.
+## What he does
 
-**Показує.** [Оверлей](#оверлей) у стилі шолома поверх гри: шард, сервер, пінг, кадри, процесор, відеокарта.
+**Listens.** Over 80 voice orders: landing gear, shields, engines, doors, jumps, modes. Any of them can get your own phrase.
 
-**Має характер.** Гумор, чесність і балакучість налаштовуєш сам: від сухих доповідей до чорних жартів. Тисячі реплік і двісті анекдотів, щоб не повторюватися.
+**Keeps watch.** Hull, shields, fuel, health, water, oxygen. In a fight he names the shield that is failing, on a contract he follows the objectives, and before a jump ends he calls you back to your seat.
 
-**Працює на твоєму комп'ютері.** Голос нікуди не надсилається. [Докладніше](#твої-дані).
+**Remembers.** Your usual fuel at takeoff, your landings, the places you keep coming back to. He guesses how much fuel a jump will take, then owns up if he was wrong.
 
-## Як почати
+**Has a character.** You set his humor, honesty and talkativeness, from dry reports to dark jokes. Thousands of lines, so he rarely repeats himself.
 
-1. Завантаж і запусти [установник](https://github.com/FuryRoad-Odmen/bortinzhener/releases/latest). Якщо Windows попередить про невідомого видавця, натисни «Докладніше», потім «Усе одно виконати».
-2. У грі відкрий Options, розділ Comms, FOIP, VR & Head Tracking:
+**Shows.** An [overlay](#overlay) in the style of your helmet: shard, server, ping, frames, processor, graphics card.
+
+**Runs on your PC.** Your voice and your telemetry never leave it. No cloud, no account, no subscription. [More about your data](#your-data).
+
+English and Ukrainian, switched in the window.
+
+## Getting started
+
+1. Download and run the [installer](https://github.com/FuryRoad-Odmen/bortinzhener/releases/latest). If Windows warns about an unknown publisher, choose "More info", then "Run anyway".
+2. In the game open Options, the Comms, FOIP, VR & Head Tracking section:
    - Game Telemetry: **Yes**
    - Local Services Access: **Local Only**
    - Game Telemetry Actions: **Yes**
-   - Game Telemetry Debug Info: **Yes**, якщо хочеш бачити сервер, пінг і кадри
-3. Там же скопіюй **Game Telemetry Passphrase**, встав у вікно Бортінженера і натисни «Зберегти».
-4. Сідай за штурвал. Кнопка розмови: правий Ctrl. Її можна змінити на клавішу, мишу, джойстик або комбінацію.
+   - Game Telemetry Debug Info: **Yes**, if you want to see the server, ping and frames
+3. Copy the **Game Telemetry Passphrase** from the same place, paste it into the Flight Engineer window and press Save.
+4. Take the controls. The talk button is Right Ctrl. You can change it to another key, a mouse or joystick button, or a combination.
 
-Далі програма оновлюється сама.
+At the first start he downloads his English voice (400 MB). Until it arrives he stays silent, and the window shows the progress.
 
-<img src="window.png" width="420" alt="Вікно програми">
+<img src="window.png" width="420" alt="The program window">
 
-## Оверлей
+## Orders
 
-![Оверлей поруч із картками гри](ingame.png)
+Hold the button, say one order, let go. The bare name works too: "engines", "lights" or "gear" switches it to the opposite.
 
-*Монтаж: дві картки зліва з самої гри, решта наші.*
+The most useful: **Prepare the ship** · **Takeoff** · **Gear up** · **Start the jump** · **Report** · **Where are we?** · **What do you see?** · **Tell me a joke**
 
-<img src="hud.png" width="420" align="right" alt="Вкладка «Оверлей»">
+<details>
+<summary><b>All orders</b></summary>
 
-- **Обираєш, що видно.** Вісім показників і смуга шарда, зайве вимикаєш.
-- **Пороги.** У кожної картки свій повзунок: за ним показник жовтіє. Наприклад, пінг вище 60 мс або кадри нижче 60.
-- **За потреби.** Картка з'являється, коли показник жовтіє, і плавно гасне, коли він у нормі. Із «Зсувати» решта карток стоїть докупи й розступається перед новою.
-- **Ставиш, де зручно.** У режимі редагування перетягни його або потягни за край, щоб змінити розмір. Поза редагуванням кліки йдуть у гру.
-- **Підбираєш вигляд.** Непрозорість на нулі робить усе вдвічі прозорішим, кольори на нулі зникають.
-- **Як прилади гри.** Збоку оверлей трохи повернутий до тебе, посередині екрана стоїть рівно. Коли щось не так, позначка жовтіє.
-- **Видно, хто говорить.** Позначка голосу синя, коли інженер мовчить, і зелена, коли говорить.
+| About | What to say |
+|---|---|
+| **Questions** | Report · How much fuel? · Shield status · Water · How am I? · My health · What do you see? · Where are we? · Where are we going? · How much longer? · What's the contract? · What can you do? · Your settings · Day summary |
+| **Ship** | Prepare the ship · Power on · Power off · Engines on · Engines off · Shields on · Shields off · Weapons on · Weapons off · Lights on · Lights off · Open the doors · Close the doors · Lock the doors · Unlock the doors · Transform |
+| **Takeoff and landing** | Gear down · Gear up · VTOL on · VTOL off · Call the tower · Request a hangar · Takeoff · Request docking · Request the loading area |
+| **Flight** | Cruise on · Cruise off · Decoupled on · Decoupled off · G-safe on · G-safe off · Gravity compensation on · Collision protection on · Limiter fifty · Faster · Slower · Limiter on · Limiter off |
+| **Jump** | Quantum mode · Start the jump · Stop the jump |
+| **Modes** | Navigation mode · Combat mode · Flight mode · Weapons mode · Scanning mode · Mining mode · Salvage mode · Refueling mode |
+| **Scanner, comms, turrets** | Scan · Radar ping · Hail the target · First turret · Second turret · Third turret |
+| **Pilot** | Map · mobiGlas · Inventory · Helmet · Flashlight · Wipe the visor · Night vision on · Night vision off · Wave · Salute · Dance · Clap · Cheer · Laugh · Sit down · Chicken · Whistle · Nod |
+| **Vitals** | Track hunger · Track thirst · Track my health · Stop tracking hunger · Stop tracking thirst · Stop tracking my health · Hunger threshold fifty · Thirst threshold forty · Health threshold seventy · What are you tracking? |
+| **Tracking the ship** | Track the hull · Stop tracking the hull · Hull threshold seventy · Track the fuel · Stop tracking the fuel · Fuel threshold forty · Track the shields · Stop tracking the shields · Shield threshold thirty · Track the boost · Stop tracking the boost · Track the decoys · Stop tracking the decoys · Track G-forces · Stop tracking G-forces · Track the ship · Stop tracking the ship |
+| **The engineer himself** | Volume forty · Louder · Quieter · Humor fifty · More humor · Less humor · Honesty ninety · More honesty · Less honesty · What's your trust level? · Rate my flying · Tell me a joke · Another one · Jokes on · Jokes off · Yes · No · Talk more · Talk less |
 
-Гра має йти у вікні без рамки (Borderless).
+Orders work only while the game is in front and your ship has the thing you ask for.
+
+Cruise switches decoupled mode off first, because the two do not work together.
+
+He checks the jump: he waits until the ship really goes. If it does not, he tells you why: still calibrating, no target, the wrong mode, a drive that is cooling down, or something in the way.
+
+</details>
+
+<details>
+<summary><b>Your own phrases</b></summary>
+
+<img src="commands.png" width="420" alt="The Commands tab">
+
+In the Commands tab press the pencil next to the row you want. The standard phrase is already in the field:
+
+- **Add:** type yours after a comma. All of them will work.
+- **Replace:** erase the standard one and type your own.
+- **He mishears it:** hold "Say it" and say the phrase. The field gets what he heard.
+
+Updates keep your phrases.
+
+</details>
+
+## What he says on his own
+
+He speaks up when it matters: a missile, a failed shield, a wound, oxygen, forgotten landing gear, the end of a jump, a new objective, a different jurisdiction. Urgent things are short and never a joke. How much he talks is up to you, in the Character tab.
+
+<details>
+<summary><b>The full list</b></summary>
+
+| When | What you hear |
+|---|---|
+| **You take the controls** | Panel ready, and which ship you moved to |
+| **Another seat** | He knows when you are a gunner or crew, and keeps pilot advice to himself |
+| **Jump** | Quantum drive ready, jump started, 15 seconds left, arrived or interrupted. If you left the seat: how long until you must be back |
+| **Atmosphere** | Entering and leaving it |
+| **Landing** | Reminds you of the gear when you descend below 60 meters over a planet without it |
+| **Combat** | Missile! Which shield is failing and how much is left. The hull every 5 percent. A summary when it has been quiet for five minutes |
+| **Contract** | A new contract, its client and objective. What comes next. 15 and 5 minutes before the deadline |
+| **Trouble** | Power, engines, cooling, quantum drive, radar or weapons down, and why the shields are not coming back |
+| **Your health** | Wounds, oxygen, body temperature, drugs in your blood, water and food |
+| **Fuel** | Less than 10 percent of hydrogen or quantum fuel, and how many minutes it will last |
+| **Quiet moments** | Arrivals, money, landings and jumps of the day, a remark about how you fly |
+
+After you die he stays silent until you are back.
+
+</details>
+
+<details>
+<summary><b>Ship gauges and character</b></summary>
+
+<img src="ship.png" width="420" alt="The Ship tab"> <img src="character.png" width="420" alt="The Character tab">
+
+Each gauge has its own threshold and switch, by hand or by voice. When a gauge drops fast he says only the last number, not every step on the way. Critical news about the hull, shields, fuel and health always gets through.
+
+</details>
+
+## Overlay
+
+<img src="hud.png" width="420" align="right" alt="The Overlay tab">
+
+- **You choose what is there.** Nine cards and a shard strip.
+- **Thresholds.** Every gauge has a slider: past it, the card turns yellow. For example, ping above 60 ms or frames below 60.
+- **When needed.** A card appears when its gauge turns yellow and fades away when all is well.
+- **Where you want it.** In editing mode drag it, or pull an edge to resize it. Outside editing, clicks go to the game.
+- **Like the game's own instruments.** At the side it is turned slightly towards you, in the middle it stands straight.
+- **You see who is talking.** The voice card moves differently when he listens, talks, jokes or warns you.
+
+The game must run in a borderless window.
 
 <br clear="right">
 
-## Команди
+## Network and hardware
 
-Тримай кнопку, скажи одну команду, відпусти. Можна коротко, самою назвою: «двигуни», «фари», «шасі», і він перемкне на протилежне.
+<img src="net.png" width="420" align="right" alt="The Network tab">
 
-Найпотрібніше: **Підготуй корабель** · **Зліт** · **Прибери шасі** · **Стрибок** · **Доповідай** · **Де ми?** · **Що бачиш?** · **Розкажи анекдот**
+See what is slow: the server, the network or your PC.
 
-<details>
-<summary><b>Усі команди</b></summary>
-
-| Про що | Що казати |
-|---|---|
-| **Питання** | Доповідай · Скільки палива? · Що з щитами? · Вода · Як я? · Що бачиш? · Де ми? · Куди летимо? · Що за завдання? · Що ти вмієш? |
-| **Корабель** | Підготуй корабель · Увімкни / вимкни живлення · Увімкни / вимкни двигуни · Увімкни / вимкни щити · Увімкни / вимкни гармати · Трансформація |
-| **Зліт і посадка** | Випусти / прибери шасі · Увімкни / вимкни вертикальну тягу · Зліт · Запит на ангар · Виклич диспетчера · Запроси стикування · Запроси вантажний майданчик |
-| **Політ** | Увімкни / вимкни круїз (або «тягу») · Увімкни / вимкни інерцію · Увімкни / вимкни захист від перевантажень · Увімкни компенсацію гравітації · Увімкни захист від зіткнень |
-| **Обмежувач швидкості** | Обмежувач п'ятдесят (або інше число) · Швидше · Повільніше · Увімкни / зніми обмежувач |
-| **Стрибок** | Квантовий режим · Стрибок · Стрибаємо · Зупини стрибок |
-| **Режими** | Режим навігації · Бойовий режим · Режим польоту · Режим сканування · Режим зброї · Режим видобутку · Режим сальважу · Режим заправки |
-| **Сканування і зв'язок** | Режим сканування, потім Скануй · Імпульс радара · Виклич ціль на зв'язок |
-| **Двері і світло** | Відкрий / закрий двері · Замкни / відімкни шлюзи · Увімкни / вимкни фари |
-| **Турелі** | Перша турель · Друга турель · Третя турель |
-| **Пілот** | Мапа · Мобіглас · Інвентар · Шолом · Ліхтарик · Протри візор · Увімкни / вимкни нічне бачення |
-| **Жести** | Помахай · Честь · Танцюй · Поплескай · Ура · Засмійся · Сядь · Покажи курку · Свисни · Кивни |
-| **Біометрія** | Стеж за голодом · Не стеж за спрагою · Стеж за здоров'ям · Поріг голоду п'ятдесят · За чим ти стежиш? |
-| **Шкали корабля** | Стеж за корпусом · Не стеж за щитами · Поріг палива сорок · Стеж за форсажем · Стеж за пастками · Стеж за перевантаженням · Не стеж за кораблем |
-| **Анекдоти** | Розкажи анекдот · Ще один · Без анекдотів · Увімкни анекдоти. Питає сам у тихі хвилини, відповідай «так» або «ні» |
-| **Живі фрази** | Підсумок дня · Менше балачок · Більше балачок. Сам вітає з прибуттям, помічає гроші, рахує посадки й стрибки |
-| **Характер** | Чесність дев'яносто · Чесність тридцять · Який рівень довіри? · Оціни мій політ · Самознищення (лише жарт, корабель цілий) |
-| **Сам інженер** | Гучність сорок · Голосніше · Тихіше · Гумор п'ятдесят · Гумор нуль · Твої налаштування |
-
-Працює, лише коли гра на передньому плані і на кораблі таке є.
-
-Круїз сам вимикає режим інерції, бо разом вони не діють.
-
-Стрибок він перевіряє: чекає, поки корабель справді полетить. Якщо ні, скаже чому: калібрування не закінчилося, немає цілі, не той режим, двигун холоне або щось заважає на курсі.
-
-</details>
-
-<details>
-<summary><b>Свої фрази</b></summary>
-
-<img src="commands.png" width="420" alt="Вкладка «Команди»">
-
-У вкладці «Команди» натисни олівець біля потрібного рядка. Стандартна фраза вже в полі:
-
-- **Додати:** допиши свої через кому. Працюватимуть усі.
-- **Замінити:** зітри стандартну й напиши свою.
-- **Погано розпізнає:** тримай «Сказати» і вимов фразу. У поле стане те, що програма почула.
-- **Повернути:** «Лише стандартна» для одного рядка, «Скинути мої» для всіх.
-
-Якщо та сама фраза стоїть на двох командах, інженер спитає, котра: відповідай «перше» або «друге». Фрази мають бути українськими літерами. Оновлення їх не зітре.
-
-</details>
-
-## Про що каже сам
-
-Озивається, коли це важливо: ракета, збитий щит, поранення, кисень, забуте шасі, кінець стрибка, нова ціль контракту, чужа юрисдикція. Термінове каже коротко і без жартів. Наскільки він балакучий, обираєш у вкладці «Характер».
-
-<details>
-<summary><b>Увесь перелік</b></summary>
-
-| Коли | Що почуєш |
-|---|---|
-| **Сідаєш за штурвал** | Панель готова · На який корабель ти пересів |
-| **Юрисдикція** | Ти перетнув межу і чий тут закон |
-| **Стрибок** | Квантовий двигун готовий · Стрибок почато · Підлітаємо (за 15 секунд до виходу) · Вийшли зі стрибка · Стрибок обірвався. Відійшов від крісла: скільки лишилося і коли повертатися |
-| **Зліт** | Коротко озветься, щойно відірвалися від майданчика |
-| **Посадка** | Над планетою нагадає про шасі, якщо знижуєшся нижче 60 метрів, а його не випущено |
-| **Бій** | Ракета! · Який бік щита просів і скільки лишилося · Корпус на кожні 5 відсотків · Підсумок після п'яти хвилин спокою |
-| **Контракт** | Новий контракт, замовник і ціль · Ціль виконано, яка наступна · До кінця строку 15 і 5 хвилин |
-| **Причини** | Щити не відновлюються і чому · На скільки хвилин вистачить водню |
-| **Тебе поранено** | Нагадає про медпен або медган, а коли здоров'я менше чверті, каже терміново |
-| **Ти впав або відродився** | Тримайся! · З поверненням |
-| **Кисень** | Падає · Закінчується, і повторює, поки не стане краще |
-| **Повітря** | Скаже, коли довкола можна дихати, а коли шолом краще не знімати |
-| **Температура тіла** | Замерзаєш · Перегріваєшся |
-| **Препарати** | Забагато в крові · Передозування! |
-| **Вода та їжа** | Нижче 40 відсотків каже, скільки лишилося, на кожні 5 відсотків |
-| **Здоров'я** | Так само, з 80 відсотків. Про тяжке поранення попереджає завжди |
-| **Паливо** | Менше 10 відсотків водню чи квантового |
-| **Несправності** | Живлення, двигуни, охолодження, квантовий двигун, радар, гармати |
-| **Інше** | За нами числиться порушення · Прибуття, заробіток, посадки й стрибки за день |
-
-Після загибелі він мовчить, поки не відродишся.
-
-</details>
-
-<details>
-<summary><b>Шкали корабля</b></summary>
-
-<img src="ship.png" width="420" alt="Вкладка «Корабель»">
-
-| Шкала | Коли каже |
-|---|---|
-| **Корпус** | Нижче 90 відсотків, на кожні 10, у бою на кожні 5 |
-| **Водень і квантове паливо** | Нижче 50, на кожні 10, під кінець на кожні 5 |
-| **Щити** | Нижче 50, у бою на 75, 50 і 25, і називає бік: передній, задній, лівий чи правий |
-| **Форсаж** | Нижче 30 і коли порожній |
-| **Пастки від ракет** | Коли лишилася половина, три і нуль |
-| **Перевантаження** | Коли затисне надто сильно |
-
-Якщо шкала падає різко, він каже лише останнє число, а не перелічує кожен крок. Пороги міняєш у вкладці «Корабель» або голосом, кожну шкалу можна вимкнути. Голод, спрага і здоров'я у вкладці «Характер», там же гумор і гучність. Критичне про корпус, щити, паливо і здоров'я він скаже все одно.
-
-</details>
-
-## Зв'язок і залізо
-
-<img src="net.png" width="420" align="right" alt="Вкладка «Зв'язок»">
-
-Видно, хто гальмує: сервер, мережа чи комп'ютер.
-
-- **Шард.** Теперішній і попередній: після вильоту зрозуміло, чи ти повернувся туди, де був. Шард можна підписати: повернешся на нього, і назва з'явиться сама.
-- **Сервер і пінг** за останню хвилину.
-- **Процесор і відеокарта** у відсотках, частота й нагрів.
-- **Пріоритет грі.** Windows запускатиме гру з високим пріоритетом, як [радить підтримка RSI](https://support.robertsspaceindustries.com/hc/en-us/articles/4412276152343-Easy-Anti-Cheat-Troubleshooting). Дозвіл один раз, діє з наступного запуску гри, доки не вимкнеш. Може зменшити ривки, коли процесор завантажений ущерть.
+- **Shard.** The current and the previous one, so after a crash you know whether you are back where you were. Name a shard, and the name returns with it.
+- **Server and ping** over the last minute.
+- **Processor and graphics card** load, clock and heat.
+- **Game priority.** Windows will start the game at high priority, as [RSI support suggests](https://support.robertsspaceindustries.com/hc/en-us/articles/4412276152343-Easy-Anti-Cheat-Troubleshooting). It asks once, works from the next start of the game, and can be switched off.
 
 <br clear="right">
 
-## Що потрібно
+## What you need
 
-- Windows 10 або 11, 64 біти, 1,5 ГБ на диску. Скляне вікно лише на Windows 11 з ефектами прозорості, інакше воно темне.
-- З відеокартою NVIDIA від 8 ГБ розуміє майже одразу. Для цього сам один раз завантажить бібліотеку NVIDIA (553 МБ) і займе близько пів гігабайта пам'яті карти.
-- Без неї працює на процесорі, команда займає секунду-дві. Якщо гра смикається, вибери «Процесор» у вікні.
+- Windows 10 or 11, 64-bit, 2 GB of disk space, about 1 GB of memory. The glass window needs Windows 11 with transparency effects.
+- With an NVIDIA card of 8 GB or more he understands you almost at once. For that he downloads the NVIDIA library once (553 MB, 2.8 GB of disk space in total) and uses about half a gigabyte of video memory.
+- Without one he works on the processor, and an order takes a second or two. If the game stutters, choose "Processor" in the window.
 
-## Твої дані
+## Your data
 
-- Голос розпізнається на твоєму комп'ютері. Ні звук, ні дані гри нікуди не надсилаються.
-- Мікрофон працює, лише поки ти тримаєш кнопку.
-- Дані про корабель програма бере з офіційної телеметрії гри. Файлів гри вона не міняє.
-- В інтернет програма ходить тільки по оновлення сюди, на GitHub, і по бібліотеку NVIDIA.
-- Ключова фраза лежить у сховищі облікових даних Windows. Пароль від гри програма не питає.
-- Які поля віддає гра і як вона пише цілі контрактів, програма занотовує у файл `%LOCALAPPDATA%\Bortinzhener\engineer\.state\fields.json`. Він лишається в тебе.
-- Незрозумілі фрази лишаються у файлі `%LOCALAPPDATA%\Bortinzhener\not-understood.txt`. Сам він їх не шле, але можеш надіслати їх нам, і він навчиться.
+- Speech is recognized on your PC. Neither sound nor game data is sent anywhere.
+- He listens only while you hold the button. After an order the microphone stays open for two more minutes, so that the next one does not lose its first word: only the last third of a second is kept, in memory, and never written down. With a Bluetooth headset it closes at once.
+- Ship data comes from the game's official telemetry, and orders go through its official actions. He presses no keys, changes no game files and never does anything on the ship by himself.
+- The program goes online for three things: updates from GitHub, the English voice from Hugging Face, and the NVIDIA library.
+- The passphrase is kept in the Windows credential store. He never asks for your game password.
+- With Debug on in the Commands tab, he writes the phrases and game names he did not understand to files on your PC. It is off by default.
+- His memory of your flights and a list of the telemetry fields the game provides are kept on your PC, in `%LOCALAPPDATA%\Bortinzhener\engineer\.state`. Nothing from there is sent.
 
-## Питання і помилки
+## The voice
 
-Пиши в [Issues](https://github.com/FuryRoad-Odmen/bortinzhener/issues): що ти сказав і що він зробив. Ключову фразу не показуй.
+The voice is computer generated and does not belong to any real person. His lines are written in advance, so nothing is invented on the fly. He may joke or flatter you if you set him to, but numbers and warnings are always true.
+
+## Questions and bugs
+
+Write in [Issues](https://github.com/FuryRoad-Odmen/bortinzhener/issues): what you said and what he did. Never post your passphrase.
 
 ---
 
-Незалежний проєкт. Roberts Space Industries та Cloud Imperium Games його не підтримують і не схвалюють. Star Citizen належить Cloud Imperium Games. Усередині Whisper, Silero і Star Citizen SDK, їхні ліцензії лежать у теці `licenses` програми.
+An independent project, neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games. Star Citizen belongs to Cloud Imperium Games. Inside are Whisper, Silero, Supertonic and the Star Citizen SDK, with their licences in the `licenses` folder of the program.
