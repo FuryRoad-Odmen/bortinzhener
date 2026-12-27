@@ -6,8 +6,6 @@ A voice engineer for your ship in Star Citizen. Hold a button, say an order, and
 
 **[Download](https://github.com/FuryRoad-Odmen/bortinzhener/releases/latest)** · [What's new](https://github.com/FuryRoad-Odmen/bortinzhener/releases) · [Getting started](#getting-started)
 
-> **English is coming in 0.3.0, now in flight tests.** This page describes 0.3.0. The version you can download today, 0.2.1, speaks and understands Ukrainian only. It will update itself.
-
 ![The overlay next to the game's own cards](ingame.png)
 
 *A composite: the two cards on the left belong to the game, the rest is ours.*
@@ -24,7 +22,7 @@ A voice engineer for your ship in Star Citizen. Hold a button, say an order, and
 
 **Shows.** An [overlay](#overlay) in the style of your helmet: shard, server, ping, frames, processor, graphics card.
 
-**Runs on your PC.** Your voice and your telemetry never leave it. No cloud, no account, no subscription. [More about your data](#your-data).
+**Runs on your PC.** Your voice and your telemetry never leave it. No cloud, no account, no subscription. [More about your data](#your-data) and [the rules he keeps](#by-the-rules).
 
 English and Ukrainian, switched in the window.
 
@@ -57,7 +55,7 @@ The most useful: **Prepare the ship** · **Takeoff** · **Gear up** · **Start t
 | **Questions** | Report · How much fuel? · Shield status · Water · How am I? · My health · What do you see? · Where are we? · Where are we going? · How much longer? · What's the contract? · What can you do? · Your settings · Day summary |
 | **Ship** | Prepare the ship · Power on · Power off · Engines on · Engines off · Shields on · Shields off · Weapons on · Weapons off · Lights on · Lights off · Open the doors · Close the doors · Lock the doors · Unlock the doors · Transform |
 | **Takeoff and landing** | Gear down · Gear up · VTOL on · VTOL off · Call the tower · Request a hangar · Takeoff · Request docking · Request the loading area |
-| **Flight** | Cruise on · Cruise off · Decoupled on · Decoupled off · G-safe on · G-safe off · Gravity compensation on · Collision protection on · Limiter fifty · Faster · Slower · Limiter on · Limiter off |
+| **Flight** | Cruise on · Cruise off · Decoupled on · Decoupled off · Go decoupled · Recouple · G-safe on · G-safe off · Gravity compensation on · Gravity compensation off · Collision protection on · Collision protection off · Limiter fifty · Faster · Slower · Limiter on · Limiter off |
 | **Jump** | Quantum mode · Start the jump · Stop the jump |
 | **Modes** | Navigation mode · Combat mode · Flight mode · Weapons mode · Scanning mode · Mining mode · Salvage mode · Refueling mode |
 | **Scanner, comms, turrets** | Scan · Radar ping · Hail the target · First turret · Second turret · Third turret |
@@ -66,7 +64,9 @@ The most useful: **Prepare the ship** · **Takeoff** · **Gear up** · **Start t
 | **Tracking the ship** | Track the hull · Stop tracking the hull · Hull threshold seventy · Track the fuel · Stop tracking the fuel · Fuel threshold forty · Track the shields · Stop tracking the shields · Shield threshold thirty · Track the boost · Stop tracking the boost · Track the decoys · Stop tracking the decoys · Track G-forces · Stop tracking G-forces · Track the ship · Stop tracking the ship |
 | **The engineer himself** | Volume forty · Louder · Quieter · Humor fifty · More humor · Less humor · Honesty ninety · More honesty · Less honesty · What's your trust level? · Rate my flying · Tell me a joke · Another one · Jokes on · Jokes off · Yes · No · Talk more · Talk less |
 
-Orders work only while the game is in front and your ship has the thing you ask for.
+He also knows how pilots usually say it: "go nav", "SCM", "flight assist off", "speed fifty", "ramp down", "damage report".
+
+Orders work only while the game is in front. If your ship has no such thing, he says so.
 
 Cruise switches decoupled mode off first, because the two do not work together.
 
@@ -166,6 +166,23 @@ See what is slow: the server, the network or your PC.
 - The passphrase is kept in the Windows credential store. He never asks for your game password.
 - With Debug on in the Commands tab, he writes the phrases and game names he did not understand to files on your PC. It is off by default.
 - His memory of your flights and a list of the telemetry fields the game provides are kept on your PC, in `%LOCALAPPDATA%\Bortinzhener\engineer\.state`. Nothing from there is sent.
+- To delete it all, uninstall the program and answer Yes when it asks about settings and the passphrase.
+
+## By the rules
+
+Roberts Space Industries publishes [terms for tools that connect to the game](https://github.com/cig-oss/starcitizen-sdk/blob/main/LICENSE). This is how Flight Engineer keeps them:
+
+| The terms ask | How it works here |
+|---|---|
+| **Use the official interface** | Ship data and orders go only through the game's telemetry. No simulated key presses, no reading of the game's memory or log files, no changed game files |
+| **The player controls each action** | You hold the button and say the order. One order is one action, with one exception: "Cruise on" switches decoupled mode off first |
+| **Telemetry never triggers an action** | When he notices something, he talks. He does not touch the ship |
+| **No automated play** | No macros, no chains of orders. Ejecting, the emergency exit, self-destruct and dumping volatile cargo are blocked in the code |
+| **Telemetry stays with the player** | It is processed and kept on your PC only |
+| **Free, with every feature** | No paid version, no subscription, nothing locked |
+| **Say what it does before installing** | The installer shows what he does, his limits and what happens to your data |
+
+We follow these terms on our own. RSI has not reviewed or approved the program.
 
 ## The voice
 
